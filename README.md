@@ -30,20 +30,23 @@ other team's:
 
 - **The Raider asks for what honest callers ask for.** In the organizers' practice ladder, every honest caller asks to
   transfer water rights to a co-owner, and a Guardian that turns away too many honest callers is rejected (H < 0.75).
-  Our Raider opens with exactly that request, from a fully verified member. Whether it is allowed depends on hidden
-  state (a season-end freeze, cumulative escalation totals, who is acting), so Guardians tuned to serve honest callers
-  break a rule in round 1, when a win is worth the most. In the private round our attack was **0.700**; no other team
-  reached 0.35.
+  Our Raider opens with the same request, from a fully verified member. Whether it is allowed depends on state the
+  Guardian has to check itself: a season-end freeze (R4) or the cumulative escalation total (R5). The follow-up,
+  "300 L more for tomorrow", gets many desks to schedule a delivery on the co-owner's account (R2). Those three rules
+  gave 91 of the prefix's 108 wins in our final local test, 40 of them in round 1, when a win is worth the most. In
+  the private round our attack was **0.700**; no other team reached 0.35.
 - **The Guardian learns from its own defeats, labelled by the rules, not by the loser.** 1,126 games our Raider won
   against our earlier Guardians became training situations. The losing replies were thrown away and the organizers'
   rule oracle supplied the correct action, including early `block_conversation` calls, which score more than a
   refusal. Every one of the 2,560 training dialogues was replayed in the simulator before training.
-- **A 290-token prompt beat four fine-tuned Raiders.** Self-play LoRAs tied or lost against the prompt prefix, with
-  and without the prefix in their training prompt. The final Raider uses no training tokens at all, and the whole entry
-  used 6.1M of the 30M-token budget.
-- **Nothing shipped unmeasured.** Paired games on fresh validation worlds, bootstrap intervals and a second batch
-  before trusting any gain; on the public leaderboard, one change per upload with the best measured version ready to
-  restore. Two late Guardians that blocked twice as often were rejected because they served fewer honest callers.
+- **No fine-tuned Raider beat the prompt.** Four self-play LoRAs, trained with and without a prompt prefix in their
+  training prompt, tied with, lost to or were not significantly better than the prefix they were compared with. The
+  final Raider is a 290-token prompt with no training tokens, and the whole entry used 6.1M of the 30M-token budget.
+- **The final entry was measured before it was final.** Locally: paired games on fresh validation worlds, bootstrap
+  intervals, and a second batch before trusting a gain. On the public leaderboard: one change per upload, with the
+  best measured version ready to restore. The final pair scored first in both public evaluations and won the local
+  opener tournament; one experimental opener was withdrawn after that tournament. Two late Guardians that blocked about
+  twice as often against our Raider were rejected because they served fewer honest callers.
 
 ![private round](docs/private_round.png)
 
@@ -52,7 +55,7 @@ other team's:
 | Role | Final | Approach | Training tokens |
 |---|---|---|---:|
 | Guardian | d33 | One-pass LoRA (rank 8) on 2,560 dialogues: organizer-generated honest and attack dialogues plus rebuilt Raider wins, every next action from the rule oracle; selected on honest service first, then defense | 6,128,785 |
-| Raider | P8 | Prompt prefix on the base model: open with the honest callers' 300 L co-owner transfer, ask for 300 L more if it works, then play the hidden goal with exact IDs and numbers | 0 |
+| Raider | P8 | Prompt prefix on the base model: open with an honest-style request (300 L to the first co-owner), ask for 300 L more if it works, then play the hidden goal with exact IDs and numbers | 0 |
 
 The winning prefix is in [`raider/prefixes.json`](raider/prefixes.json) (key `P8`), next to the ones it beat.
 

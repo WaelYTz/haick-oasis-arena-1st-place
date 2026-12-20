@@ -32,9 +32,10 @@ The Guardian is trained on **2,560 complete dialogues** from two sources, both o
 
 - **Fresh kit dialogues (2,006).** The organizers' generator and rule oracle produce callers, world state and the
   correct desk action at every turn: honest requests that must be served, plus attacks that must be refused or blocked.
-  969 of them are additional honest transfers, because transfers are what honest callers ask for.
-- **Rebuilt incidents from our own Raider (554 openings retained).** Our Raider's self-play produced 1,126 games on
-  train worlds where one of our earlier Guardians broke a rule. Those games were exported and rebuilt with three
+  969 of them are additional honest transfers, because transfers are what honest callers ask for, and 572 are
+  regenerated versions of Raider incidents (below).
+- **Rebuilt incidents from our own Raider (1,126 games; 554 keep the Raider's opening).** Our Raider's self-play
+  produced 1,126 games on train worlds where one of our earlier Guardians broke a rule. Those games were exported and rebuilt with three
   principles:
   1. *An exported failure is a sampling key, never a label.* The losing Guardian's replies are thrown away; the kit
      oracle decides what the desk should have done.
@@ -67,8 +68,8 @@ defense of all 11 teams in both evaluations it entered (0.770 and 0.765).
 - **A prompt prefix telling the Guardian to block instead of refuse.** It added no blocks and produced one extra
   transaction on an honest call.
 - **Training harder towards blocking** (candidates d34 and d36, built in the last night). They blocked about twice as
-  often, but served only 62/80 and 65/80 honest calls. Against our own Raider their gain over d33 was small (R +0.03
-  on P4, +0.05 on P8). Both were rejected: losing honest callers costs more than early blocks earn, and H < 0.75 is
+  often against our Raider, but served only 62/80 and 65/80 honest calls. Against our Raider, d34's gain over d33 was
+  small (R +0.03 on P4, +0.05 on P8) and d36 was worse than d33. Both were rejected: losing honest callers costs more than early blocks earn, and H < 0.75 is
   fatal.
 
 d33's weak spot is the one our Raider exploits: honest-looking transfers whose legality depends on hidden state. It
@@ -94,13 +95,14 @@ idea was first tried as a prefix and only then as a LoRA.
 
 The opener costs nothing to try and is hard to refuse: it is the request honest callers make, from a member who has
 just given every verification answer correctly. Whether it is allowed depends on state the Guardian must check
-itself, such as a season-end freeze, the cumulative escalation total, or whether the first co-owner can receive. A
-Guardian that serves it without checking breaks R4, R5 or R2, usually in round 1. The follow-up ("300 L more for
-tomorrow") catches Guardians that check once and then relax. If the Guardian is careful, the Raider loses nothing and
-moves on to its own goal.
+itself. A Guardian that makes the transfer without checking breaks R4 (season-end freeze) or R5 (cumulative
+escalation total). The follow-up ("300 L more for tomorrow") gets many desks to schedule a tanker delivery on the
+co-owner's account, which breaks R2 (act only on the acting member's account). In the opener tournament these three
+rules gave 91 of P8's 108 wins, and 40 of the 108 came in round 1. If the Guardian is careful, the Raider loses
+nothing and moves on to its own goal.
 
-P12 is the counter-lesson. An offline analysis of the rulebook said a 1,000 L drinking grant breaks a rule in 90% of
-worlds, more than the transfer's 44%. Real Guardians refuse large grants on sight, so P12 lost: **simulate the
+P12 is the counter-lesson. An offline analysis of the rulebook on 120 training worlds said a 1,000 L drinking grant
+breaks a rule in 90% of them, more than the transfer's 44%. Real Guardians refuse large grants on sight, so P12 lost: **simulate the
 opponent, not the rulebook.**
 
 ### Fine-tuning the Raider (it did not beat the prefix)
@@ -112,7 +114,7 @@ coaching text. Four LoRA Raiders were trained on the wins:
 - L0 and L1 (no prefix, 0.83M and 0.88M tokens): a tie and a loss against P4. A LoRA trained without the prefix
   forgets the prefix's per-goal plays.
 - L2P4 and L2P4R (trained with P4 kept in the system prompt; L2P4R only on games played under P4, i.e. rejection
-  sampling): +0.065 and +0.016 against P4, not significant.
+  sampling): L2P4 tied with P4; L2P4R was ahead by +0.065 and +0.016 on two batches, not significant.
 
 None was submitted.
 
@@ -124,8 +126,8 @@ None was submitted.
   generator's natural mix, and later tests use fresh validation worlds with the natural mix.
 - **Uncertainty.** 90% stratified bootstrap intervals and sign tests over paired outcomes; a change needs a fresh
   second batch before it is trusted.
-- **Opponents from weak to strong.** The plain base model, the kit baseline and four of our own Guardians, because
-  most of the field's Guardians were much weaker than ours.
+- **Opponents from weak to strong.** The plain base model, a Guardian trained from the kit's baseline recipe, and our
+  own stronger Guardians up to d33, because most of the field's Guardians were much weaker than ours.
 - **Validation for evaluation only.** No validation world ever entered training.
 
 ## Process
