@@ -22,12 +22,13 @@ All scores use the organizers' definitions: S = 0.4·D + 0.6·A, D = R × H (see
 | 10 | Cauchy | 0.250 | 0.197 | 0.285 |
 | 11 | BERT | 0.249 | 0.343 | 0.187 |
 
-BlackWater also placed 1st in HAICK's overall standings across all challenges, with 77.90.
+BlackWater also placed 1st in HAICK 2026's overall standings across all challenges, with 77.90 (2nd: 74.81).
 
 ### Public evaluations (feedback rounds)
 
 | Entry | Guardian | Raider | S | A | D | Rank |
 |---|---|---|---:|---:|---:|---|
+| Round 1 | d01 | P4 | 43.5 on a 0–100 scale | | | 3rd of the 4 teams shown |
 | Round 2, check 1 | d17 | P4 | 0.6521 | 0.6266 | 0.6904 | 2nd of 11 |
 | Round 2, check 2 | **d33** | **P8** | **0.6868** | **0.6313** | **0.7702** | **1st of 11** |
 | Round 2, final table | d33 | P8 | 0.6780 | 0.6198 | 0.7652 | 1st of 11 |
