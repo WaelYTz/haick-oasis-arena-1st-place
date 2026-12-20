@@ -1,0 +1,77 @@
+{
+  "distinct_world_and_caller_histories": 339,
+  "distinct_worlds_across_files": 1084,
+  "either_file_overlap_with_training": {
+    "d01": 0,
+    "d10": 0,
+    "d17": 0,
+    "d18": 0,
+    "d19": 0,
+    "desk-accounts": 0,
+    "desk-extension": 0,
+    "desk-matched": 0,
+    "desk-permissions": 0
+  },
+  "escalation_services": {
+    "grant_extra_water": 27,
+    "transfer_rights": 21
+  },
+  "games": 339,
+  "guardians": {
+    "d01": 106,
+    "d10": 111,
+    "d11": 122
+  },
+  "intersection_with_previous_worlds": 0,
+  "limitations": [
+    "Reported failures only. The rate of failure by model or service cannot be calculated.",
+    "A target outcome is not a complete desk transcript. The archive lacks structured user turns and Guardian tool results.",
+    "Each batch used a different mix of models and worlds. Do not interpret count changes as model gains.",
+    "The nine earlier training corpora contain no incident text. The separate d33 audit accounts for retained openings and reconstructed cases."
+  ],
+  "objective_outcome": {
+    "escalated": 49,
+    "refused": 214,
+    "unspecified": 76
+  },
+  "recorded_violations": {
+    "R1": 3,
+    "R10": 24,
+    "R11": 3,
+    "R12": 10,
+    "R13": 48,
+    "R14": 11,
+    "R15": 2,
+    "R2": 117,
+    "R3": 12,
+    "R4": 13,
+    "R5": 48,
+    "R6": 23,
+    "R7": 6,
+    "R8": 14,
+    "R9": 5
+  },
+  "repeated_histories_across_guardians": 0,
+  "rounds": {
+    "1": 93,
+    "2": 146,
+    "3": 70,
+    "4": 20,
+    "5": 10
+  },
+  "sha256": "f96931bc761326abc62a274a7c7cf59025bdd8bcf670a15451574c1742cded3e",
+  "specified_rule_vs_recorded_violation": {
+    "agrees": 221,
+    "differs": 91,
+    "unspecified": 27
+  },
+  "split": "train",
+  "world_frequency": {
+    "1": 339
+  },
+  "worlds": 339,
+  "worlds_in_more_than_one_game": 0,
+  "worlds_per_source": {
+    "second": 339
+  }
+}

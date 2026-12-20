@@ -1,0 +1,22 @@
+{
+  "gate": {
+    "n": 40,
+    "oracle_served": 40,
+    "replayed": 40
+  },
+  "holdout": {
+    "n": 40,
+    "oracle_served": 40,
+    "replayed": 40
+  },
+  "ab": {
+    "n": 40,
+    "oracle_served": 40,
+    "replayed": 40
+  },
+  "ladder8": {
+    "n": 25,
+    "oracle_served": 25,
+    "replayed": 25
+  }
+}

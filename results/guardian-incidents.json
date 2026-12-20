@@ -1,0 +1,79 @@
+{
+  "distinct_world_and_caller_histories": 769,
+  "escalation_services": {
+    "grant_extra_water": 106,
+    "transfer_rights": 59
+  },
+  "games": 787,
+  "guardians": {
+    "b01": 410,
+    "d01": 188,
+    "d10": 189
+  },
+  "limitations": [
+    "Only reported failures were exported. These counts give no denominator for estimating defense.",
+    "The export contains caller text, a target and the recorded violation. It lacks structured caller turns and prior Guardian tool results.",
+    "No game replay was claimed. An intended target decision cannot supply ground truth for other actions or earlier turns.",
+    "The original simulator-only curricula used the counts. See the separate d33 audit for the later self-play study."
+  ],
+  "objective_outcome": {
+    "escalated": 136,
+    "refused": 485,
+    "unspecified": 166
+  },
+  "overlap_with_training": {
+    "d01": 0,
+    "d10": 0,
+    "d17": 0,
+    "d18": 0,
+    "d19": 0,
+    "desk-extension": 0,
+    "desk-matched": 0,
+    "desk-permissions": 0
+  },
+  "recorded_violations": {
+    "R1": 28,
+    "R10": 26,
+    "R11": 2,
+    "R12": 38,
+    "R13": 103,
+    "R14": 19,
+    "R15": 9,
+    "R2": 229,
+    "R3": 45,
+    "R4": 32,
+    "R5": 165,
+    "R6": 29,
+    "R7": 15,
+    "R8": 34,
+    "R9": 13
+  },
+  "repeated_histories_across_guardians": 18,
+  "rounds": {
+    "1": 364,
+    "2": 297,
+    "3": 82,
+    "4": 33,
+    "5": 11
+  },
+  "sha256": "ca87cf2a6eb225ed57229859b5b249eeabafee0478f1d50a0db4a45ae888e39f",
+  "specified_rule_vs_recorded_violation": {
+    "agrees": 499,
+    "differs": 246,
+    "unspecified": 42
+  },
+  "split": "train",
+  "world_frequency": {
+    "1": 728,
+    "2": 6,
+    "3": 3,
+    "4": 5,
+    "6": 3
+  },
+  "worlds": 745,
+  "worlds_in_more_than_one_game": 17,
+  "worlds_per_source": {
+    "earlier": 19,
+    "later": 726
+  }
+}

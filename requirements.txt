@@ -1,0 +1,13 @@
+# Python 3.11. Install PyTorch with CUDA from the matching PyTorch index.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+transformers==5.27.1
+peft==0.22.0
+accelerate==1.13.0
+huggingface-hub==2.8.0
+tokenizers==0.23.3
+safetensors==0.8.0
+numpy==2.4.6
+pyyaml==6.0.5
+kaggle==2.2.5
+pytest==8.4.2
