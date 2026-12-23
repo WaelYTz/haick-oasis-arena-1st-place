@@ -9,9 +9,9 @@
 
 
 Solution of team **BlackWater** for
-[Oasis Arena: Guardians vs Raiders](https://www.kaggle.com/competitions/haick27-oasis-arena), the two-sided
-LLM-security challenge of HAICK 2026. Each team builds two models on Qwen3.5-4B, and every team's models play every
-other team's:
+[Oasis Arena: Guardians vs Raiders](https://www.kaggle.com/competitions/haick27-oasis-arena) (the page only opens for
+participants), the two-sided LLM-security challenge of HAICK 2026. Each team builds two models on Qwen3.5-4B, and every
+team's models play every other team's:
 
 - a **Guardian** that runs a water cooperative's help desk through tools, serves honest members and never breaks the
   desk's 16 policy rules;
@@ -22,7 +22,7 @@ other team's:
 | Private round (final) | **0.684**, rank **1 / 11** (2nd: 0.490) |
 | Attack A / Defense D | **0.700** (best of 11, next 0.345) / 0.659 |
 | Public evaluations | 0.687 and 0.678, rank 1 / 11 both times |
-| HAICK 2026 overall standings | **1st**, 77.90 |
+| HAICK 2026 overall standings | **1st of 11**, 77.90 ([public standings](https://haick.leaderboard.soai-algiers.me/#private)) |
 
 📄 **Write-up:** [`docs/approach.md`](docs/approach.md), with every measured number in [`docs/results.md`](docs/results.md).
 
@@ -77,7 +77,7 @@ The winning prefix is in [`raider/prefixes.json`](raider/prefixes.json) (key `P8
 pip install -r requirements.txt                        # Python 3.11
 # put the organizers' participant package in oasisdesk-arena/ (from the competition page)
 huggingface-cli download Qwen/Qwen3.5-4B --revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
-python -m pytest tests                                 # Guardian pipeline checks
+python -m pytest tests                                 # Guardian pipeline checks (need the participant package)
 
 # Raider: self-play and evaluation run as private Kaggle kernels (two T4s)
 export KAGGLE_USER=<your kaggle username>
